@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plant Disease Detection</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8f5e9;
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            max-width: 550px;
+            margin: auto;
+            box-shadow: 0 5px 20px #c8d9ca;
+        }
+
+        h1 {
+            color: #2e7d32;
+        }
+
+        .upload {
+            margin: 25px;
+        }
+
+        button {
+            background: #2e7d32;
+            color: white;
+            padding: 13px 28px;
+            border: none;
+            cursor: pointer;
+            border-radius: 7px;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1b5e20;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f1f8e9;
+            border-radius: 12px;
+        }
+
+        .result img {
+            width: 220px;
+            max-width: 100%;
+            border-radius: 12px;
+            margin: 15px;
+        }
+
+        .disease {
+            color: #1b5e20;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .confidence {
+            color: #388e3c;
+            font-size: 17px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🌿 Plant Disease Detection</h1>
+
+    <p>Upload a plant leaf image to detect its disease.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <div class="upload">
+            <input type="file" name="image"
+                   accept="image/*" required>
+        </div>
+
+        <button type="submit">Detect Disease</button>
+
+    </form>
+
+    {% if prediction %}
+
+    <div class="result">
+
+        <h2>Prediction Result</h2>
+
+        <img src="{{ image_url }}" alt="Uploaded Leaf">
+
+        <p class="disease">{{ prediction }}</p>
+
+        <p class="confidence">
+            Confidence: {{ confidence }}%
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
+>
